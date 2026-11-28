@@ -17,8 +17,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install dependencies in an isolated layer
 COPY requirements.txt .
-# Versiones fijadas en requirements.txt; solo wheels (sin ejecutar setup.py).
-RUN pip install --no-cache-dir --only-binary :all: --prefix=/install -r requirements.txt
+# Dependencias bloqueadas: versión exacta + hash SHA-256 de cada archivo
+# (--require-hashes; regenerar con scripts/generar_hashes_requirements.py).
+# Solo wheels: no se ejecuta setup.py de ningún paquete.
+RUN pip install --no-cache-dir --require-hashes --only-binary :all: --prefix=/install -r requirements.txt
 
 
 # ─────────────────────────────────────────
