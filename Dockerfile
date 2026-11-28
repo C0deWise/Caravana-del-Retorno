@@ -17,8 +17,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # Install dependencies in an isolated layer
 COPY requirements.txt .
-RUN pip install --upgrade pip && \
-    pip install --no-cache-dir --prefix=/install -r requirements.txt
+# Dependencias bloqueadas: versión exacta + hash SHA-256 de cada archivo
+# (--require-hashes; regenerar con scripts/generar_hashes_requirements.py).
+# Solo wheels: no se ejecuta setup.py de ningún paquete.
+RUN pip install --no-cache-dir --require-hashes --only-binary :all: --prefix=/install -r requirements.txt
 
 
 # ─────────────────────────────────────────
@@ -49,7 +51,7 @@ COPY . .
 
 # Set ownership
 RUN chown -R appuser:appgroup /app
-
+RUN sed -i 's/\r$//' /app/scripts/entrypoint.sh
 USER appuser
 
 # Runtime environment variables
