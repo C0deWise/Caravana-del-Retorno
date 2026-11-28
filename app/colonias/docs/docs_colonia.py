@@ -9,6 +9,11 @@ from app.colonias.schemas.colonia_schemas import ColoniaCrear
 
 APPLICATION_JSON = "application/json"
 
+# Valores de ejemplo para la documentación de Swagger (evita repetir literales).
+EJEMPLO_PAIS = "Colombia"
+EJEMPLO_DEPARTAMENTO = "Antioquia"
+EJEMPLO_CIUDAD = "Medellín"
+
 toggle_estado_colonia_docs = dict(
     status_code=status.HTTP_200_OK,
     summary="Activar y desactivar una colonia",
@@ -31,9 +36,9 @@ toggle_estado_colonia_docs = dict(
                             "summary": "Colonia desactivada exitosamente",
                             "value": {
                                 "codigo": 1,
-                                "pais": "Colombia",
-                                "departamento": "Antioquia",
-                                "ciudad": "Medellín",
+                                "pais": EJEMPLO_PAIS,
+                                "departamento": EJEMPLO_DEPARTAMENTO,
+                                "ciudad": EJEMPLO_CIUDAD,
                                 "estado": "inactiva",
                                 "lider": None
                             }
@@ -42,9 +47,9 @@ toggle_estado_colonia_docs = dict(
                             "summary": "Colonia activada exitosamente",
                             "value": {
                                 "codigo": 1,
-                                "pais": "Colombia",
-                                "departamento": "Antioquia",
-                                "ciudad": "Medellín",
+                                "pais": EJEMPLO_PAIS,
+                                "departamento": EJEMPLO_DEPARTAMENTO,
+                                "ciudad": EJEMPLO_CIUDAD,
                                 "estado": "activa",
                                 "lider": 10
                             }
@@ -79,15 +84,15 @@ obtener_colonias_activas_docs = dict(
                     "example": [
                         {
                             "codigo": 1,
-                            "pais": "Colombia",
-                            "departamento": "Antioquia",
-                            "ciudad": "Medellín",
+                            "pais": EJEMPLO_PAIS,
+                            "departamento": EJEMPLO_DEPARTAMENTO,
+                            "ciudad": EJEMPLO_CIUDAD,
                             "estado": "activa",
                             "lider": 10
                         },
                         {
                             "codigo": 2,
-                            "pais": "Colombia",
+                            "pais": EJEMPLO_PAIS,
                             "departamento": "Cundinamarca",
                             "ciudad": "Bogotá",
                             "estado": "activa",
@@ -117,9 +122,9 @@ obtener_colonias_publicas_docs = dict(
                     "example": [
                         {
                             "codigo": 1,
-                            "pais": "Colombia",
-                            "departamento": "Antioquia",
-                            "ciudad": "Medellín"
+                            "pais": EJEMPLO_PAIS,
+                            "departamento": EJEMPLO_DEPARTAMENTO,
+                            "ciudad": EJEMPLO_CIUDAD
                         }
                     ]
                 }
@@ -154,9 +159,9 @@ cambiar_lider_colonia_docs = dict(
                 APPLICATION_JSON: {
                     "example": {
                         "codigo": 1,
-                        "pais": "Colombia",
-                        "departamento": "Antioquia",
-                        "ciudad": "Medellín",
+                        "pais": EJEMPLO_PAIS,
+                        "departamento": EJEMPLO_DEPARTAMENTO,
+                        "ciudad": EJEMPLO_CIUDAD,
                         "estado": "activa",
                         "lider": 2
                     }
@@ -227,7 +232,7 @@ crear_colonia_body = Annotated[
             "ejemplo_colombia": {
                 "summary": "Colonia en Colombia",
                 "value": {
-                    "pais": "Colombia",
+                    "pais": EJEMPLO_PAIS,
                     "departamento": "Cauca",
                     "ciudad": "Popayán",
                     "lider": None
@@ -243,7 +248,7 @@ crear_colonia_body = Annotated[
             "ejemplo_con_lider": {
                 "summary": "Colonia con líder asignado",
                 "value": {
-                    "pais": "Colombia",
+                    "pais": EJEMPLO_PAIS,
                     "departamento": "Cundinamarca",
                     "ciudad": "Bogotá",
                     "lider": 2
@@ -303,7 +308,7 @@ sacar_miembro_colonia_docs = dict(
                             "celular": "+57 3172361353",
                             "correo": "ana.quira@gmail.com",
                             "codigo_rol": 1,
-                            "pais": "Colombia"
+                            "pais": EJEMPLO_PAIS
                         }
                     }
                 }
